@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Idle Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen">
+      <div class="auth-container">
+        <h1>Phone Idle Simulator</h1>
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="signup">Sign Up</button>
+        </div>
+        <form id="auth-form">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" required minlength="3" maxlength="30">
+          </div>
+          <div class="form-group" id="email-group" style="display: none;">
+            <label>Email (optional)</label>
+            <input type="email" id="email">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" required minlength="6">
+          </div>
+          <button type="submit" id="auth-submit">Login</button>
+        </form>
+        <p id="auth-error" class="error"></p>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen" style="display: none;">
+      <div class="game-header">
+        <div class="currency-display">
+          <span id="currency">0</span> DataCoins
+        </div>
+        <div class="header-buttons">
+          <button id="logout-btn">Logout</button>
+          <button id="admin-btn" style="display: none;">Admin</button>
+        </div>
+      </div>
+
+      <div class="game-content">
+        <div class="click-section">
+          <div class="phone-display">
+            <div class="phone-icon">📱</div>
+            <div class="phone-name" id="current-phone-name">BrickPhone 2000</div>
+            <div class="phone-rarity" id="current-phone-rarity">Common</div>
+          </div>
+          <button id="click-btn" class="click-button">
+            <span class="click-text">TAP!</span>
+            <span class="click-power">+<span id="click-power-display">1</span></span>
+          </button>
+          <div class="click-effects" id="click-effects"></div>
+        </div>
+
+        <div class="stats-section">
+          <div class="stat-card">
+            <div class="stat-label">Click Power</div>
+            <div class="stat-value" id="stat-click-power">1</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Passive Income</div>
+            <div class="stat-value" id="stat-passive-income">0/s</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Crit Chance</div>
+            <div class="stat-value" id="stat-crit-chance">5%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Crit Multiplier</div>
+            <div class="stat-value" id="stat-crit-mult">x2</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Luck</div>
+            <div class="stat-value" id="stat-luck">1.0</div>
+          </div>
+        </div>
+
+        <div class="tabs-section">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="shop">Shop</button>
+            <button class="tab-btn" data-tab="upgrades">Upgrades</button>
+            <button class="tab-btn" data-tab="pets">Pets</button>
+            <button class="tab-btn" data-tab="prestige">Prestige</button>
+            <button class="tab-btn" data-tab="quests">Quests</button>
+            <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+          </div>
+
+          <!-- Shop Tab -->
+          <div id="tab-shop" class="tab-content active">
+            <h2>Phone Shop</h2>
+            <div id="phone-list" class="phone-list"></div>
+          </div>
+
+          <!-- Upgrades Tab -->
+          <div id="tab-upgrades" class="tab-content">
+            <h2>Upgrades</h2>
+            <div id="upgrade-list" class="upgrade-list"></div>
+          </div>
+
+          <!-- Pets Tab -->
+          <div id="tab-pets" class="tab-content">
+            <h2>Pets</h2>
+            <button id="buy-pet-crate" class="buy-crate-btn">Buy Pet Crate (5000 DC)</button>
+            <div id="owned-pets" class="pets-list"></div>
+          </div>
+
+          <!-- Prestige Tab -->
+          <div id="tab-prestige" class="tab-content">
+            <h2>Prestige</h2>
+            <div class="prestige-info">
+              <div class="info-card">
+                <div class="info-label">Prestige Points</div>
+                <div class="info-value" id="prestige-points">0</div>
+              </div>
+              <div class="info-card">
+                <div class="info-label">Points Earned on Reset</div>
+                <div class="info-value" id="prestige-earned">0</div>
+              </div>
+              <div class="info-card">
+                <div class="info-label">Total Prestiges</div>
+                <div class="info-value" id="total-prestiges">0</div>
+              </div>
+            </div>
+            <button id="prestige-btn" class="prestige-btn" disabled>Prestige Reset</button>
+
+            <h3>Ascension</h3>
+            <div class="ascension-info">
+              <div class="info-card">
+                <div class="info-label">Ascension Points</div>
+                <div class="info-value" id="ascension-points">0</div>
+              </div>
+              <div class="info-card">
+                <div class="info-label">Points Earned on Reset</div>
+                <div class="info-value" id="ascension-earned">0</div>
+              </div>
+              <div class="info-card">
+                <div class="info-label">Total Ascensions</div>
+                <div class="info-value" id="total-ascensions">0</div>
+              </div>
+            </div>
+            <button id="ascend-btn" class="ascend-btn" disabled>Ascend Reset</button>
+          </div>
+
+          <!-- Quests Tab -->
+          <div id="tab-quests" class="tab-content">
+            <h2>Quests</h2>
+            <div id="quest-list" class="quest-list"></div>
+          </div>
+
+          <!-- Leaderboard Tab -->
+          <div id="tab-leaderboard" class="tab-content">
+            <h2>Leaderboard</h2>
+            <div class="leaderboard-filters">
+              <button class="filter-btn active" data-type="currency">Currency</button>
+              <button class="filter-btn" data-type="prestige">Prestige</button>
+              <button class="filter-btn" data-type="ascension">Ascension</button>
+            </div>
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Banner -->
+      <div id="events-banner" class="events-banner" style="display: none;">
+        <div class="event-item">
+          <span class="event-icon">⚡</span>
+          <span class="event-text" id="event-text">Event Active!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Screen -->
+    <div id="admin-screen" class="screen" style="display: none;">
+      <div class="admin-header">
+        <h1>Admin Panel</h1>
+        <button id="admin-back-btn">Back to Game</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="admin-users">Users</button>
+        <button class="tab-btn" data-tab="admin-events">Events</button>
+      </div>
+      <div id="admin-users" class="admin-tab-content active">
+        <h2>Users</h2>
+        <div id="admin-users-list" class="admin-list"></div>
+      </div>
+      <div id="admin-events" class="admin-tab-content">
+        <h2>Events</h2>
+        <button id="create-event-btn" class="btn-primary">Create Event</button>
+        <div id="admin-events-list" class="admin-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
